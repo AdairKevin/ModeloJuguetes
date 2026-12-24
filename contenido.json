@@ -18,7 +18,23 @@
   },
   "portada": {
     "saludo": "¡Vamos a jugar!",
-    "letras": [{ "l": "M" }, { "l": "A" }, { "l": "T" }, { "l": "E" }, { "l": "O" }],
+    "letras": [
+      {
+        "l": "M"
+      },
+      {
+        "l": "A"
+      },
+      {
+        "l": "T"
+      },
+      {
+        "l": "E"
+      },
+      {
+        "l": "O"
+      }
+    ],
     "texto": "cumple",
     "edad": "4 años",
     "foto": "./assets/img/portada.webp",
@@ -36,7 +52,8 @@
   "mensaje": {
     "texto": "Saqué todos mis juguetes de la caja porque viene lo mejor: ¡mi fiesta! Ven a jugar conmigo.",
     "firma": "Mateo",
-    "papas": "Con cariño, Ana Beltrán y Luis Cortés"
+    "papas": "Con cariño, Ana Beltrán y Luis Cortés",
+    "padrinos": "Y mis padrinos, Rosa Cortés y Julián Beltrán"
   },
   "cuentaRegresiva": {
     "titulo": "El tren de la fiesta llega en",
@@ -61,11 +78,26 @@
   "itinerario": {
     "titulo": "El tablero de la fiesta",
     "casillas": [
-      { "hora": "4:00", "texto": "Salida: llegan los invitados" },
-      { "hora": "4:30", "texto": "Taller de juguetes" },
-      { "hora": "5:30", "texto": "Merienda" },
-      { "hora": "6:15", "texto": "Pastel y piñata" },
-      { "hora": "7:30", "texto": "Meta: ¡hasta la próxima!" }
+      {
+        "hora": "4:00",
+        "texto": "Salida: llegan los invitados"
+      },
+      {
+        "hora": "4:30",
+        "texto": "Taller de juguetes"
+      },
+      {
+        "hora": "5:30",
+        "texto": "Merienda"
+      },
+      {
+        "hora": "6:15",
+        "texto": "Pastel y piñata"
+      },
+      {
+        "hora": "7:30",
+        "texto": "Meta: ¡hasta la próxima!"
+      }
     ]
   },
   "vestimenta": {
@@ -79,11 +111,30 @@
   "galeria": {
     "titulo": "Mis juguetes favoritos",
     "fotos": [
-      { "foto": "./assets/img/foto1.webp", "alt": "Barquitos de madera en fila" },
-      { "foto": "./assets/img/foto2.webp", "alt": "Manos de niño jugando con carritos" },
-      { "foto": "./assets/img/foto3.webp", "alt": "Tractor de madera" },
-      { "foto": "./assets/img/foto4.webp", "alt": "Letras de madera para armar" }
+      {
+        "foto": "./assets/img/foto1.webp",
+        "alt": "Barquitos de madera en fila"
+      },
+      {
+        "foto": "./assets/img/foto2.webp",
+        "alt": "Manos de niño jugando con carritos"
+      },
+      {
+        "foto": "./assets/img/foto3.webp",
+        "alt": "Tractor de madera"
+      },
+      {
+        "foto": "./assets/img/foto4.webp",
+        "alt": "Letras de madera para armar"
+      }
     ]
+  },
+  "instagram": {
+    "titulo": "Fotos de la fiesta",
+    "texto": "Sube tus fotos jugando con este hashtag.",
+    "hashtag": "#MateoJuegaA4",
+    "link": "https://www.instagram.com/",
+    "boton": "Abrir Instagram"
   },
   "boletos": {
     "evento": "DEMO",
