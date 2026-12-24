@@ -1,0 +1,807 @@
+/* =====================================================================
+   JUGUETES · "La caja de juguetes" (diseño original, sin marcas)
+   ===================================================================== */
+
+/* ===== 1. APERTURA: caja sorpresa ===== */
+.caja-sorpresa {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 34px;
+  background: radial-gradient(rgba(255, 255, 255, 0.08) 2px, transparent 2.5px) 0 0 / 22px 22px, var(--marino);
+  transition: opacity 0.5s ease 0.45s;
+}
+.caja {
+  position: relative;
+  width: min(64vw, 250px);
+  aspect-ratio: 1;
+  margin-top: 150px;
+  transition: transform 0.9s var(--ease-movimiento);
+}
+.caja-frente {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 18px;
+  border: 4px solid var(--marino);
+  border-radius: 10px;
+  background: linear-gradient(90deg, transparent 0 46%, var(--mostaza) 46% 54%, transparent 54%), var(--vetas), var(--tomate);
+  text-align: center;
+}
+.caja-etiqueta {
+  padding: 4px 10px;
+  border: 2px solid var(--marino);
+  border-radius: 6px;
+  background: var(--crema);
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  rotate: -4deg;
+}
+.caja-para {
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--crema);
+  font-weight: 600;
+  font-size: 0.85rem;
+  line-height: 1.25;
+}
+.caja-tapa {
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  top: -18px;
+  z-index: 3;
+  height: 24px;
+  border: 4px solid var(--marino);
+  border-radius: 8px;
+  background: var(--vetas), var(--mostaza);
+  transform-origin: 4px 100%;
+  transition: transform 0.45s var(--rebote);
+}
+.resorte {
+  position: absolute;
+  left: 50%;
+  bottom: 30%;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  width: 120px;
+  margin-left: -60px;
+  transition: transform 0.6s var(--rebote);
+}
+.resorte-cabeza {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 110px;
+  height: 110px;
+  color: var(--mostaza);
+}
+.resorte-cabeza svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.resorte-cabeza b {
+  position: relative;
+  padding-top: 8px;
+  font: 400 2.8rem var(--font-titulo);
+  color: var(--tomate);
+}
+.resorte-muelle {
+  order: 2;
+  width: 34px;
+  height: 46px;
+  margin-top: -6px;
+  background: repeating-linear-gradient(170deg, var(--crema) 0 3px, transparent 3px 9px);
+  border-left: 3px solid var(--crema);
+  border-right: 3px solid var(--crema);
+}
+.manivela {
+  position: absolute;
+  right: -46px;
+  top: 40%;
+  z-index: 2;
+  width: 52px;
+  height: 52px;
+  border: 4px solid var(--marino);
+  border-radius: 50%;
+  background: var(--verde);
+  transition: transform 0.14s var(--ease-salida);
+}
+.manivela-brazo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 34px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 4px;
+  background: var(--marino);
+  transform-origin: 0 50%;
+}
+.manivela-brazo::after {
+  content: "";
+  position: absolute;
+  right: -8px;
+  top: -6px;
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--marino);
+  border-radius: 50%;
+  background: var(--mostaza);
+}
+.manivela:active {
+  transform: scale(0.92);
+}
+.caja-instruccion {
+  color: var(--crema);
+  font-weight: 600;
+  animation: invita 1.6s ease-in-out infinite;
+}
+.caja-instruccion span {
+  display: inline-block;
+  font-size: 1.2rem;
+}
+@keyframes invita {
+  50% {
+    opacity: 0.55;
+  }
+}
+.gira .manivela-brazo {
+  animation: manivela 0.35s linear 2;
+}
+@keyframes manivela {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.gira .caja-instruccion {
+  opacity: 0;
+  animation: none;
+  transition: opacity 0.2s ease;
+}
+.salta .caja-tapa {
+  transform: rotate(-120deg);
+}
+.salta .resorte {
+  transform: translateY(-175px);
+}
+.fuera .caja {
+  transform: translateY(110vh) rotate(-6deg);
+}
+.caja-sorpresa.fuera {
+  opacity: 0;
+}
+
+/* ===== 2. PORTADA ===== */
+.portada {
+  padding: 30px 20px 24px;
+  text-align: center;
+}
+.saludo {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--verde);
+  color: #fff;
+  font-weight: 800;
+}
+.portada-texto {
+  margin-top: 18px;
+  font: 400 1.4rem var(--font-titulo);
+  color: var(--verde);
+}
+.cubos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+.cubos span {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  padding-top: 4px;
+  border: 3px solid var(--marino);
+  border-radius: 10px;
+  background: var(--tomate);
+  color: #fff;
+  font-size: 2.3rem;
+  box-shadow: inset -6px -6px 0 rgba(0, 0, 0, 0.14);
+}
+.cubos span:nth-child(4n + 2) { background: var(--mostaza); color: var(--marino); rotate: 4deg; }
+.cubos span:nth-child(4n + 3) { background: var(--verde); rotate: -3deg; }
+.cubos span:nth-child(4n + 4) { background: var(--madera); color: var(--marino); rotate: 2deg; }
+.portada-edad {
+  display: inline-block;
+  margin-top: 12px;
+  font: 400 2rem var(--font-titulo);
+  color: var(--tomate);
+}
+.marco-foto {
+  position: relative;
+  margin: 18px 6px 0;
+  padding: 14px;
+  border: 3px solid var(--marino);
+  border-radius: 18px;
+  background: var(--vetas), var(--madera);
+}
+.marco-foto img {
+  width: 100%;
+  aspect-ratio: 9 / 10;
+  object-fit: cover;
+  border: 3px solid var(--marino);
+  border-radius: 10px;
+}
+.tornillo {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, transparent 42%, var(--marino) 42% 58%, transparent 58%), #c9a274;
+  border: 1.5px solid var(--marino);
+}
+.t1 { left: 3px; top: 3px; }
+.t2 { right: 3px; top: 3px; }
+.t3 { left: 3px; bottom: 3px; }
+.t4 { right: 3px; bottom: 3px; }
+.portada-fecha {
+  margin-top: 16px;
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+/* ===== 3. MÚSICA: cajita con llave de cuerda ===== */
+.musica {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 4px 20px 0;
+  padding: 14px 62px 14px 14px;
+  border: 3px solid var(--marino);
+  border-radius: 18px;
+  background: var(--vetas), var(--madera);
+}
+.boton-musica {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 3px solid var(--marino);
+  border-radius: 14px;
+  background: var(--tomate);
+  box-shadow: 0 4px 0 var(--marino);
+  transition: transform 0.12s var(--ease-salida), box-shadow 0.12s var(--ease-salida);
+}
+.boton-musica:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--marino);
+}
+.boton-musica svg {
+  width: 22px;
+  height: 22px;
+  fill: #fff;
+}
+.musica-texto {
+  flex: 1;
+  min-width: 0;
+}
+.musica-cancion {
+  font: 400 1.2rem/1.1 var(--font-titulo);
+}
+.musica-artista {
+  font-size: 0.8rem;
+}
+.musica-progreso {
+  height: 8px;
+  margin-top: 6px;
+  border: 2px solid var(--marino);
+  border-radius: 6px;
+  background: var(--crema);
+  overflow: hidden;
+}
+.musica-progreso span {
+  display: block;
+  height: 100%;
+  background: var(--verde);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.llave-cuerda {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  width: 46px;
+  height: 46px;
+  margin-top: -23px;
+  color: var(--mostaza);
+}
+.sonando .llave-cuerda {
+  animation: cuerda 3s linear infinite;
+}
+@keyframes cuerda {
+  to {
+    transform: rotateY(1turn);
+  }
+}
+
+/* ===== Secciones ===== */
+.seccion {
+  padding: 46px 20px 4px;
+  text-align: center;
+}
+.seccion h2 {
+  margin-bottom: 18px;
+  font-size: 1.95rem;
+  color: var(--marino);
+}
+.nota {
+  padding: 22px 20px;
+  border: 3px solid var(--marino);
+  border-radius: 18px;
+  background: repeating-linear-gradient(transparent 0 29px, rgba(35, 57, 91, 0.12) 29px 30px), #fff;
+  rotate: -1deg;
+}
+.nota p {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.nota-firma {
+  margin-top: 8px;
+  font: 400 1.4rem var(--font-titulo) !important;
+  color: var(--tomate);
+}
+.papas {
+  margin-top: 14px;
+  font-size: 0.92rem;
+}
+
+/* Cuenta regresiva: tren */
+.tren {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.vagon {
+  position: relative;
+  display: grid;
+  place-content: center;
+  height: 78px;
+  margin-bottom: 14px;
+  border: 3px solid var(--marino);
+  border-radius: 10px 10px 6px 6px;
+  background: var(--tomate);
+  color: #fff;
+}
+.vagon:nth-child(2) { background: var(--mostaza); color: var(--marino); }
+.vagon:nth-child(3) { background: var(--verde); }
+.vagon:nth-child(4) { background: var(--madera); color: var(--marino); }
+/* enganche entre vagones */
+.vagon + .vagon::before {
+  content: "";
+  position: absolute;
+  left: -11px;
+  bottom: 12px;
+  width: 11px;
+  height: 4px;
+  background: var(--marino);
+}
+.vagon i {
+  position: absolute;
+  bottom: -14px;
+  left: 12%;
+  width: 22px;
+  height: 22px;
+  border: 3px solid var(--marino);
+  border-radius: 50%;
+  background: conic-gradient(var(--marino) 0 10%, #fff 10% 50%, var(--marino) 50% 60%, #fff 60%);
+}
+.vagon i + i {
+  left: auto;
+  right: 12%;
+}
+.vagon .time_number {
+  font: 400 1.7rem/1 var(--font-titulo);
+}
+.vagon small {
+  font-weight: 800;
+  font-size: 0.66rem;
+  text-transform: uppercase;
+}
+.via {
+  height: 8px;
+  margin-top: -2px;
+  background: repeating-linear-gradient(90deg, var(--madera) 0 10px, transparent 10px 18px), linear-gradient(var(--marino), var(--marino)) 0 0 / 100% 3px no-repeat;
+}
+.visible .vagon {
+  animation: llega 0.9s var(--ease-salida) both;
+}
+.visible .vagon i {
+  animation: rueda 0.9s var(--ease-salida) both;
+}
+@keyframes llega {
+  from {
+    transform: translateX(-120vw);
+  }
+}
+@keyframes rueda {
+  from {
+    transform: rotate(-3turn);
+  }
+}
+
+/* Calendario */
+.calendario {
+  padding: 16px 10px;
+  border: 3px solid var(--marino);
+  border-radius: 18px;
+  background: #fff;
+}
+.cal-mes {
+  margin-bottom: 8px;
+  font: 400 1.5rem var(--font-titulo);
+}
+.cal-dia-semana {
+  font-weight: 800;
+  font-size: 0.72rem;
+  color: var(--verde);
+}
+.cal-evento {
+  font-weight: 800;
+}
+.cal-evento svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  translate: -50% -50%;
+  color: var(--mostaza);
+}
+.cal-evento b {
+  position: relative;
+  padding-top: 3px;
+}
+.visible .cal-evento svg {
+  animation: estrellita 0.6s var(--rebote) 0.4s both;
+}
+@keyframes estrellita {
+  from {
+    transform: scale(0.4) rotate(-90deg);
+    opacity: 0;
+  }
+}
+
+/* Ubicación: carta de juego */
+.carta {
+  position: relative;
+  padding: 26px 22px 24px;
+  border: 3px solid var(--marino);
+  border-radius: 20px;
+  background: var(--verde);
+  color: #fff;
+  box-shadow: 0 6px 0 var(--marino);
+}
+.carta::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 2px dashed rgba(255, 255, 255, 0.55);
+  border-radius: 14px;
+  pointer-events: none;
+}
+.carta h2 {
+  color: var(--mostaza);
+}
+.carta-hora {
+  font: 400 1.6rem var(--font-titulo);
+}
+.carta h3 {
+  margin-top: 4px;
+  font-size: 1.5rem;
+}
+.carta p {
+  font-weight: 600;
+}
+.carta .boton {
+  position: relative;
+  margin-top: 16px;
+  background: var(--mostaza);
+  color: var(--marino);
+}
+
+/* Itinerario: tablero */
+.tablero {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  counter-reset: casilla;
+}
+.tablero li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  align-items: center;
+  gap: 12px;
+  width: 84%;
+  padding: 10px 14px 10px 10px;
+  border: 3px solid var(--marino);
+  border-radius: 14px;
+  background: #fff;
+  text-align: left;
+  counter-increment: casilla;
+}
+.tablero li:nth-child(even) {
+  margin-left: auto;
+}
+.tablero li::before {
+  content: counter(casilla);
+  position: absolute;
+  right: -12px;
+  top: -12px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--marino);
+  border-radius: 8px;
+  background: var(--mostaza);
+  font: 400 0.95rem var(--font-titulo);
+}
+.casilla-hora {
+  display: grid;
+  place-items: center;
+  height: 48px;
+  border-radius: 10px;
+  background: var(--tomate);
+  color: #fff;
+  font-weight: 800;
+}
+.tablero li:nth-child(3n + 2) .casilla-hora { background: var(--verde); }
+.tablero li:nth-child(3n + 3) .casilla-hora { background: var(--marino); }
+.casilla-texto {
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* Vestimenta y regalos: dos fichas de rompecabezas */
+.pares {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.ficha {
+  position: relative;
+  padding: 18px 14px;
+  border: 3px solid var(--marino);
+  text-align: left;
+}
+.ficha h3 {
+  margin-bottom: 6px;
+  font-size: 1.15rem;
+}
+.ficha p {
+  font-size: 0.9rem;
+}
+.f-amarilla {
+  z-index: 1;
+  border-radius: 18px 0 0 18px;
+  background: var(--mostaza);
+}
+/* el saliente de la pieza */
+.f-amarilla::after {
+  content: "";
+  position: absolute;
+  right: -17px;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  margin-top: -14px;
+  border: 3px solid var(--marino);
+  border-left-color: transparent;
+  border-radius: 50%;
+  background: var(--mostaza);
+  clip-path: inset(0 0 0 40%);
+}
+.f-azul {
+  border-left: 0;
+  border-radius: 0 18px 18px 0;
+  background: #bfe3e3;
+  padding-left: 20px;
+}
+
+/* Galería: repisa de madera */
+.repisa {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px 12px;
+}
+.repisa img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 3px solid var(--marino);
+  border-radius: 14px;
+  box-shadow: 0 14px 0 -4px var(--madera), 0 14px 0 -1px var(--marino);
+}
+.repisa img:nth-child(odd) { rotate: -2deg; }
+.repisa img:nth-child(even) { rotate: 2deg; }
+.visible .repisa img {
+  animation: cae 0.6s var(--rebote) both;
+}
+.visible .repisa img:nth-child(2) { animation-delay: 0.08s; }
+.visible .repisa img:nth-child(3) { animation-delay: 0.14s; }
+.visible .repisa img:nth-child(4) { animation-delay: 0.19s; }
+@keyframes cae {
+  from {
+    transform: translateY(-30px);
+    opacity: 0;
+  }
+}
+
+/* ===== PASE: boleto con talón ===== */
+.pase {
+  display: grid;
+  grid-template-columns: 1fr 96px;
+  margin: 46px 20px 0;
+  border: 3px solid var(--marino);
+  border-radius: 16px;
+  background: var(--mostaza);
+  overflow: hidden;
+}
+.pase-cuerpo {
+  padding: 16px 14px;
+  border-right: 3px dashed var(--marino);
+  text-align: left;
+}
+.pase-titulo {
+  font: 400 1.2rem var(--font-titulo);
+  color: var(--tomate);
+}
+.pase-reservado {
+  margin-top: 4px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.pase-nombre {
+  font: 400 1.5rem/1.1 var(--font-titulo);
+  overflow-wrap: anywhere;
+}
+.pase-talon {
+  display: grid;
+  place-content: center;
+  padding: 10px;
+  background: var(--tomate);
+  color: #fff;
+  text-align: center;
+  font-weight: 800;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+.pase-lugares {
+  font: 400 1.1rem/1.15 var(--font-titulo);
+  text-transform: none;
+}
+
+/* ===== CONFIRMACIÓN ===== */
+.confirmar {
+  margin-top: 46px;
+  padding-bottom: 50px;
+  background: radial-gradient(rgba(255, 255, 255, 0.08) 2px, transparent 2.5px) 0 0 / 22px 22px, var(--marino);
+  color: #fff;
+}
+.confirmar h2 {
+  color: var(--mostaza);
+}
+.rsvp-form {
+  text-align: left;
+}
+.rsvp-form label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.rsvp-form input,
+.rsvp-form textarea {
+  padding: 12px 14px;
+  border: 3px solid var(--marino);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--marino);
+  font: 600 1rem var(--font-texto);
+}
+.rsvp-form input:focus,
+.rsvp-form textarea:focus {
+  outline: 3px solid var(--mostaza);
+  outline-offset: 1px;
+}
+
+/* ===== Flotante y pie ===== */
+.musica-flotante {
+  border: 3px solid var(--marino);
+  background: var(--mostaza);
+  color: var(--marino);
+}
+.pie-mirai {
+  background: #182943;
+  color: #fff;
+  --pie-titulo: var(--font-titulo);
+  --pie-acento: var(--mostaza);
+}
+
+/* ===== Aparición ===== */
+.bloque {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.5s ease, transform 0.6s var(--ease-salida);
+}
+.bloque.visible {
+  opacity: 1;
+  transform: none;
+}
+.portada > * {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.listo .portada > * {
+  opacity: 1;
+}
+.cubos span {
+  transform: translateY(-60px);
+  opacity: 0;
+  transition: transform 0.55s var(--rebote), opacity 0.3s ease;
+}
+.listo .cubos span {
+  transform: none;
+  opacity: 1;
+}
+.listo .cubos span:nth-child(2) { transition-delay: 0.07s; }
+.listo .cubos span:nth-child(3) { transition-delay: 0.13s; }
+.listo .cubos span:nth-child(4) { transition-delay: 0.18s; }
+.listo .cubos span:nth-child(5) { transition-delay: 0.22s; }
+.listo .cubos span:nth-child(n + 6) { transition-delay: 0.26s; }
+.listo .portada > .marco-foto { transition-delay: 0.3s; }
+
+/* ===== Movimiento reducido ===== */
+@media (prefers-reduced-motion: reduce) {
+  .caja,
+  .caja-tapa,
+  .resorte {
+    transition: opacity 0.3s ease;
+  }
+  .fuera .caja,
+  .salta .caja-tapa,
+  .salta .resorte {
+    transform: none;
+  }
+  .caja-instruccion,
+  .gira .manivela-brazo,
+  .sonando .llave-cuerda,
+  .visible .vagon,
+  .visible .vagon i,
+  .visible .cal-evento svg,
+  .visible .repisa img {
+    animation: none;
+  }
+  .bloque,
+  .cubos span {
+    transform: none !important;
+    transition: opacity 0.4s ease;
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "_instrucciones": "Aquí se cambian TODOS los textos, fotos, links y datos de la invitación. Para ocultar una sección pon su clave en false (ejemplo: \"musica\": false). Los textos aceptan <br> para saltos de línea. El nombre en cubos se escribe letra por letra en portada.letras (uno por cubo). La fecha de evento.inicio la usan la cuenta regresiva y el calendario. Diseño original: no uses nombres, logos ni personajes de películas o marcas de juguetes. El pase solo aparece si el link trae ?id=CODIGO.",
+  "pagina": {
+    "titulo": "Mateo cumple 4 · ¡A jugar!"
+  },
+  "evento": {
+    "inicio": "2027-05-22T16:00",
+    "duracionHoras": 4,
+    "tituloCalendario": "Cumpleaños de Mateo",
+    "lugarCalendario": "Ludoteca Trompo, Puebla"
+  },
+  "caja": {
+    "etiqueta": "Frágil · Juguetes",
+    "para": "Para ti, de parte de Mateo",
+    "instruccion": "Gira la manivela",
+    "botonAria": "Girar la manivela y abrir la caja de juguetes",
+    "edad": "4"
+  },
+  "portada": {
+    "saludo": "¡Vamos a jugar!",
+    "letras": [{ "l": "M" }, { "l": "A" }, { "l": "T" }, { "l": "E" }, { "l": "O" }],
+    "texto": "cumple",
+    "edad": "4 años",
+    "foto": "./assets/img/portada.webp",
+    "fotoAlt": "Mateo jugando con sus juguetes de madera",
+    "fecha": "Sábado 22 de mayo · 4:00 p. m."
+  },
+  "musica": {
+    "etiqueta": "Cajita de música",
+    "archivo": "./assets/music/cancion.mp3",
+    "cancion": "La caja de cuerda",
+    "artista": "Vals original de Mirai",
+    "botonAria": "Dar cuerda y reproducir o pausar la canción",
+    "botonFlotanteAria": "Pausar o reproducir la música"
+  },
+  "mensaje": {
+    "texto": "Saqué todos mis juguetes de la caja porque viene lo mejor: ¡mi fiesta! Ven a jugar conmigo.",
+    "firma": "Mateo",
+    "papas": "Con cariño, Ana Beltrán y Luis Cortés"
+  },
+  "cuentaRegresiva": {
+    "titulo": "El tren de la fiesta llega en",
+    "dias": "días",
+    "horas": "horas",
+    "minutos": "min",
+    "segundos": "seg"
+  },
+  "calendario": {
+    "titulo": "Día de juego",
+    "botonGoogle": "Google Calendar",
+    "botonIcs": "Apple / Outlook"
+  },
+  "ubicacion": {
+    "titulo": "¿Dónde jugamos?",
+    "hora": "4:00 p. m.",
+    "lugar": "Ludoteca Trompo",
+    "direccion": "Calle 25 Sur 702, La Paz, Puebla, Pue.",
+    "mapa": "https://maps.google.com/?q=Puebla",
+    "boton": "Ver el mapa"
+  },
+  "itinerario": {
+    "titulo": "El tablero de la fiesta",
+    "casillas": [
+      { "hora": "4:00", "texto": "Salida: llegan los invitados" },
+      { "hora": "4:30", "texto": "Taller de juguetes" },
+      { "hora": "5:30", "texto": "Merienda" },
+      { "hora": "6:15", "texto": "Pastel y piñata" },
+      { "hora": "7:30", "texto": "Meta: ¡hasta la próxima!" }
+    ]
+  },
+  "vestimenta": {
+    "titulo": "Ropa para jugar",
+    "texto": "Ven cómodo: habrá pintura, bloques y mucho suelo."
+  },
+  "regalos": {
+    "titulo": "Regalos",
+    "texto": "Lo que más quiero es que vengas. Si quieres traerme algo, me encantan los libros de cuentos y los rompecabezas."
+  },
+  "galeria": {
+    "titulo": "Mis juguetes favoritos",
+    "fotos": [
+      { "foto": "./assets/img/foto1.webp", "alt": "Barquitos de madera en fila" },
+      { "foto": "./assets/img/foto2.webp", "alt": "Manos de niño jugando con carritos" },
+      { "foto": "./assets/img/foto3.webp", "alt": "Tractor de madera" },
+      { "foto": "./assets/img/foto4.webp", "alt": "Letras de madera para armar" }
+    ]
+  },
+  "boletos": {
+    "evento": "DEMO",
+    "titulo": "Boleto para jugar",
+    "reservado": "Válido para",
+    "talon": "Admite"
+  },
+  "confirmacion": {
+    "titulo": "¿Vienes a jugar?",
+    "texto": "Confírmanos antes del 15 de mayo.",
+    "whatsapp": "525500000000",
+    "campoNombre": "Nombre",
+    "campoAsistentes": "¿Cuántos vienen?",
+    "campoMensaje": "Mensaje para Mateo (opcional)",
+    "boton": "Confirmar por WhatsApp",
+    "mensajeWhatsapp": {
+      "saludo": "¡Hola! Confirmo que voy al cumpleaños de Mateo.",
+      "nombre": "Nombre",
+      "asistentes": "Asistentes",
+      "mensaje": "Mensaje"
+    }
+  },
+  "footer": {
+    "texto": "Invitación diseñada por",
+    "marca": "Mirai Contenido Digital",
+    "frase": "El futuro conecta.",
+    "whatsapp": "https://wa.me/525582932796?text=%C2%A1Hola%2C%20Mirai!%20Vi%20una%20invitaci%C3%B3n%20del%20modelo%20Juguetes%20y%20me%20gustar%C3%ADa%20una%20as%C3%AD.",
+    "whatsappTexto": "Quiero una invitación así",
+    "instagram": "https://www.instagram.com/mirai.cdigital/",
+    "facebook": "https://www.facebook.com/profile.php?id=61568997140138",
+    "tiktok": "https://www.tiktok.com/@mirai_contenidodigital",
+    "anio": "© 2026"
+  }
+}
