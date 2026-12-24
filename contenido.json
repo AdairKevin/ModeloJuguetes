@@ -108,6 +108,28 @@
     "titulo": "Regalos",
     "texto": "Lo que más quiero es que vengas. Si quieres traerme algo, me encantan los libros de cuentos y los rompecabezas."
   },
+  "torre": {
+    "titulo": "La torre más alta",
+    "texto": "Mateo ya lleva la suya. ¿Hasta dónde llega la tuya?",
+    "boton": "Toca para poner otro bloque",
+    "frases": [
+      "Dos: vas muy bien.",
+      "Tres: no respires.",
+      "¡Cuatro! Falta la estrella.",
+      "¡Torre completa! Mateo quiere jugar contigo."
+    ]
+  },
+  "trompo": {
+    "titulo": "¿A qué jugamos primero?",
+    "boton": "Toca el trompo para hacerlo girar",
+    "juegos": [
+      "¡A las escondidas! Mateo cuenta hasta cuatro.",
+      "¡A los carritos! Pista en el suelo.",
+      "¡A pintar! Trae ropa que se pueda manchar.",
+      "¡Al rompecabezas! Falta una pieza: tú.",
+      "¡A las estatuas! Cuando pare la música, nadie se mueve."
+    ]
+  },
   "galeria": {
     "titulo": "Mis juguetes favoritos",
     "fotos": [

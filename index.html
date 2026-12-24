@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="./assets/css/layout.css" />
     <link rel="stylesheet" href="./assets/css/style.css" />
     <link rel="stylesheet" href="./assets/css/responsive.css" />
+    <link rel="stylesheet" href="./assets/css/tematica.css" />
     <link rel="stylesheet" href="./assets/css/pie-mirai.css" />
   </head>
 
@@ -153,6 +154,16 @@
           {{/regalos}}
         </section>
 
+        <!-- LA TORRE: exclusiva de este modelo. Cada toque pone un bloque -->
+        {{#torre}}
+        <section class="seccion t-torre bloque">
+          <h2>{{torre.titulo}}</h2>
+          <p>{{torre.texto}}</p>
+          <button class="t-tocar" id="tTorre" type="button" aria-label="{{torre.boton}}" data-paso="0"><span class="t-bloque b5"><svg viewBox="0 0 40 40"><use href="#estrella" /></svg></span><span class="t-bloque b4"></span><span class="t-bloque b3"></span><span class="t-bloque b2"></span><span class="t-bloque b1"></span><span class="t-mesa"></span></button>
+          <p class="t-voz" id="tAltura" aria-live="polite">{{torre.boton}}</p>
+        </section>
+        {{/torre}}
+
         <!-- 10. GALERÍA -->
         {{#galeria}}
         <section class="seccion bloque">
@@ -162,6 +173,15 @@
           </div>
         </section>
         {{/galeria}}
+
+        <!-- EL TROMPO DECIDE: exclusiva de este modelo -->
+        {{#trompo}}
+        <section class="seccion t-juego bloque">
+          <h2>{{trompo.titulo}}</h2>
+          <button class="t-tocar t-trompo" id="tTrompo" type="button" aria-label="{{trompo.boton}}"><svg viewBox="0 0 120 140" aria-hidden="true"><path d="M54 4h12v26H54z" fill="#e8c49a" stroke="#23395b" stroke-width="4" /><path d="M12 48c0-24 96-24 96 0 0 32-32 52-48 72-16-20-48-40-48-72z" fill="#e94f37" stroke="#23395b" stroke-width="4" /><path d="M13 54c20 14 74 14 94 0-1 8-4 14-8 20-22 10-56 10-78 0-4-6-7-12-8-20z" fill="#f6c445" /><path d="M56 116h8l-4 20z" fill="#23395b" /></svg></button>
+          <p class="t-voz" id="tJuego" aria-live="polite">{{trompo.boton}}</p>
+        </section>
+        {{/trompo}}
 
         <!-- INSTAGRAM: el hashtag de la fiesta -->
         {{#instagram}}
@@ -222,6 +242,7 @@
       {{#musica}}<button class="musica-flotante" id="musicFloat" aria-label="{{musica.botonFlotanteAria}}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-nota" /></svg></button>{{/musica}}
 
       <script src="./assets/js/main.js"></script>
+      <script src="./assets/js/tematica.js"></script>
       {{#boletos}}<script src="./assets/js/boletos.js"></script>{{/boletos}}
     </template>
 
